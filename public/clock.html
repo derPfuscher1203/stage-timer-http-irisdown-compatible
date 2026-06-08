@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stage Clock</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="display-page" data-page="clock">
+    <main id="clockView" class="view clock-view active">
+      <div id="clockTime" class="clock-time">--:--:--</div>
+      <div id="clockDate" class="clock-date"></div>
+    </main>
+    <div id="timerView" class="view"></div>
+    <div id="testView" class="view"></div>
+    <div id="blackView" class="view black-view"></div>
+    <div id="connectionBadge" class="connection-badge">connecting</div>
+    <script type="module" src="/display.js"></script>
+  </body>
+</html>

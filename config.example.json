@@ -1,0 +1,63 @@
+{
+  "server": {
+    "httpPort": 8080,
+    "tcpPort": 61002,
+    "host": "0.0.0.0"
+  },
+  "timer": {
+    "defaultDuration": "00:05:00",
+    "overrunMode": "negative",
+    "autoStopAtZero": false,
+    "restoreState": true,
+    "resumeRunningOnStart": false
+  },
+  "display": {
+    "title": "Stage Timer",
+    "next": "",
+    "showTitle": false,
+    "showProgressBar": true,
+    "showSeconds": true,
+    "showDate": true,
+    "showSign": true,
+    "hideZeroHours": false,
+    "clockFormat": "24",
+    "warningThresholdPercent": 80,
+    "dangerThresholdPercent": 95,
+    "theme": "dark",
+    "background": {
+      "mode": "gradient",
+      "color": "#05070a",
+      "alpha": 0.82
+    },
+    "testPattern": {
+      "borderWidth": 5,
+      "borderColor": "#00ff00"
+    },
+    "presets": [
+      { "label": "1 min", "duration": "00:01:00" },
+      { "label": "2 min", "duration": "00:02:00" },
+      { "label": "3 min", "duration": "00:03:00" },
+      { "label": "4 min", "duration": "00:04:00" },
+      { "label": "5 min", "duration": "00:05:00" },
+      { "label": "10 min", "duration": "00:10:00" },
+      { "label": "15 min", "duration": "00:15:00" },
+      { "label": "20 min", "duration": "00:20:00" },
+      { "label": "25 min", "duration": "00:25:00" },
+      { "label": "30 min", "duration": "00:30:00" },
+      { "label": "35 min", "duration": "00:35:00" },
+      { "label": "40 min", "duration": "00:40:00" },
+      { "label": "45 min", "duration": "00:45:00" },
+      { "label": "50 min", "duration": "00:50:00" },
+      { "label": "55 min", "duration": "00:55:00" },
+      { "label": "60 min", "duration": "01:00:00" }
+    ],
+    "colors": {
+      "playing": "#2fd16b",
+      "paused": "#ffd166",
+      "stopped": "#6ba4ff",
+      "warning": "#ff9f1c",
+      "danger": "#ff2d2d",
+      "overrun": "#ff4d5e"
+    }
+  }
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stage Timer Operator</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="operator-page">
+    <main class="operator-shell">
+      <header class="operator-statusbar">
+        <div class="operator-time" id="operatorTime">+00:05:00</div>
+        <div class="operator-status-items">
+          <div><span>Clock</span><strong id="operatorClock">--:--:--</strong></div>
+          <div><span>Ends</span><strong id="operatorEndTime">--:--:--</strong></div>
+          <div><span>State</span><strong id="operatorState">STOPPED</strong></div>
+          <div><span>Display</span><strong id="operatorDisplay">TIMER</strong></div>
+          <div><span>Progress</span><strong id="operatorProgress">0%</strong></div>
+          <div><span>Companion</span><strong id="operatorCompanion">0</strong></div>
+          <div><span>Browsers</span><strong id="operatorBrowsers">0</strong></div>
+          <div><span>Socket</span><strong id="operatorConnection">connecting</strong></div>
+        </div>
+        <button id="settingsToggleButton" class="icon-button menu-button" type="button" aria-label="Settings">Menu</button>
+      </header>
+
+      <section class="operator-workspace">
+        <section class="operator-panel timer-control-panel">
+          <div class="operator-section-title">Timer</div>
+          <label class="field">
+            <span>Duration</span>
+            <input id="durationInput" class="duration-input" type="text" value="00:05:00" autocomplete="off">
+          </label>
+          <div class="control-grid">
+            <button id="goButton" type="button" class="primary control-button">Go</button>
+            <button id="pauseButton" type="button" class="control-button">Pause</button>
+            <button id="toggleButton" type="button" class="control-button">Toggle</button>
+            <button id="resetButton" type="button" class="control-button">Reset</button>
+            <button id="jogMinusButton" type="button" class="control-button">Jog -1</button>
+            <button id="jogPlusButton" type="button" class="control-button">Jog +1</button>
+          </div>
+        </section>
+
+        <section class="operator-panel presets-panel">
+          <div class="operator-section-title">Presets</div>
+          <div id="presetButtons" class="preset-grid"></div>
+          <div class="preset-form main-preset-form">
+            <label class="field">
+              <span>Label</span>
+              <input id="presetLabelInput" type="text" autocomplete="off" placeholder="auto">
+            </label>
+            <label class="field">
+              <span>Duration</span>
+              <input id="presetDurationInput" type="text" autocomplete="off" placeholder="00:12:00">
+            </label>
+            <button id="presetAddButton" type="button">Add Preset</button>
+          </div>
+        </section>
+
+        <section class="operator-panel display-panel">
+          <div class="operator-section-title">Display</div>
+          <div class="display-stack" role="group" aria-label="Display mode">
+            <button type="button" data-display="TIMER">Timer</button>
+            <button type="button" data-display="CLOCK">Clock</button>
+            <button type="button" data-display="BLACK">Black</button>
+            <button type="button" data-display="TEST">Test</button>
+          </div>
+        </section>
+
+        <section class="operator-panel shortcuts-panel">
+          <div class="operator-section-title">Shortcuts</div>
+          <div class="shortcut-list">
+            <div><kbd>Space</kbd><span>Toggle</span></div>
+            <div><kbd>G</kbd><span>Go</span></div>
+            <div><kbd>P</kbd><span>Pause</span></div>
+            <div><kbd>R</kbd><span>Reset</span></div>
+            <div><kbd>+ / -</kbd><span>Jog</span></div>
+            <div><kbd>T C B X</kbd><span>Display</span></div>
+            <div><kbd>M</kbd><span>Message</span></div>
+            <div><kbd>S</kbd><span>Settings</span></div>
+          </div>
+        </section>
+
+        <section class="operator-panel preview-panel">
+          <iframe title="Timer preview" src="/timer"></iframe>
+        </section>
+
+        <section class="operator-panel message-panel">
+          <div class="operator-section-title">Message</div>
+          <label class="field message-field">
+            <span>Text</span>
+            <textarea id="messageInput" autocomplete="off" placeholder="Nachricht"></textarea>
+          </label>
+          <div class="button-row">
+            <button id="messageButton" type="button" class="primary">Set Message</button>
+            <button id="messageClearButton" type="button">Clear</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <aside id="settingsDrawer" class="settings-drawer" aria-hidden="true">
+      <div class="settings-head">
+        <strong>Settings</strong>
+        <button id="settingsCloseButton" class="icon-button close-button" type="button" aria-label="Close">Close</button>
+      </div>
+
+      <div class="settings-content">
+        <section>
+          <div class="operator-section-title">Timer Display</div>
+          <label class="field">
+            <span>Title</span>
+            <input id="titleInput" type="text" autocomplete="off" placeholder="Stage Timer">
+          </label>
+          <label class="check-field">
+            <input id="showProgressInput" type="checkbox">
+            <span>Progress bar</span>
+          </label>
+          <label class="check-field">
+            <input id="showTitleInput" type="checkbox">
+            <span>Title visible</span>
+          </label>
+          <label class="check-field">
+            <input id="showSignInput" type="checkbox">
+            <span>Sign visible</span>
+          </label>
+          <label class="check-field">
+            <input id="hideZeroHoursInput" type="checkbox">
+            <span>Hide zero hours</span>
+          </label>
+          <label class="field">
+            <span>Clock format</span>
+            <select id="clockFormatInput">
+              <option value="24">24 hour</option>
+              <option value="12">12 hour</option>
+            </select>
+          </label>
+          <div class="two-fields">
+            <label class="field">
+              <span>Orange at %</span>
+              <input id="warningThresholdInput" type="number" min="0" max="100" step="1">
+            </label>
+            <label class="field">
+              <span>Red at %</span>
+              <input id="dangerThresholdInput" type="number" min="0" max="100" step="1">
+            </label>
+          </div>
+          <div class="two-fields">
+            <label class="field">
+              <span>Orange</span>
+              <input id="warningColorInput" type="color">
+            </label>
+            <label class="field">
+              <span>Red</span>
+              <input id="dangerColorInput" type="color">
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <div class="operator-section-title">Background</div>
+          <label class="field">
+            <span>Mode</span>
+            <select id="backgroundModeInput">
+              <option value="gradient">Gradient</option>
+              <option value="black">Black</option>
+              <option value="user">User Color</option>
+            </select>
+          </label>
+          <div class="two-fields">
+            <label class="field">
+              <span>HEX</span>
+              <input id="backgroundColorInput" type="color">
+            </label>
+            <label class="field">
+              <span>Alpha</span>
+              <input id="backgroundAlphaInput" type="number" min="0" max="1" step="0.05">
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <div class="operator-section-title">Test Pattern</div>
+          <div class="two-fields">
+            <label class="field">
+              <span>Border px</span>
+              <input id="testBorderWidthInput" type="number" min="0" max="80" step="1">
+            </label>
+            <label class="field">
+              <span>Border</span>
+              <input id="testBorderColorInput" type="color">
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <div class="settings-actions">
+        <button id="appearanceSaveButton" type="button" class="primary">Save Settings</button>
+      </div>
+    </aside>
+    <div id="settingsBackdrop" class="settings-backdrop" hidden></div>
+
+    <script type="module" src="/operator.js"></script>
+  </body>
+</html>

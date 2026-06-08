@@ -1,0 +1,30 @@
+{
+  "name": "stage-timer-http-irisdown-compatible",
+  "version": "0.1.0",
+  "description": "HTTP/WebSocket stage timer with Irisdown Countdown Timer 2 compatible TCP control for Bitfocus Companion.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/index.js",
+    "dev": "npm run build && node dist/src/index.js",
+    "test": "npm run build && node --test dist/tests/**/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "stage-timer",
+    "irisdown",
+    "bitfocus-companion",
+    "countdown",
+    "raspberry-pi"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "typescript": "^5.5.3"
+  }
+}

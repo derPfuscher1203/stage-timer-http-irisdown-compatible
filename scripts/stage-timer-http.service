@@ -1,0 +1,16 @@
+[Unit]
+Description=Stage Timer HTTP Irisdown Compatible
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/stage-timer-http-irisdown-compatible
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

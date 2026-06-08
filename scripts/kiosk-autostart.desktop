@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Stage Timer Kiosk
+Exec=chromium-browser --kiosk --noerrdialogs --disable-infobars http://localhost:8080/timer
+X-GNOME-Autostart-enabled=true
